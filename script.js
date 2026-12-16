@@ -1,4 +1,6 @@
+
 let noClicks = 0;
+
 const noMessages = [
     "Are you sure?",
     "You know that you are my always",
@@ -7,27 +9,34 @@ const noMessages = [
     "Really sure?"
 ];
 
-document.getElementById("no").addEventListener("click", function() {
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const mainContainer = document.getElementById("mainContainer");
+const loveContainer = document.getElementById("loveContainer");
+const restartBtn = document.getElementById("restart");
+
+noBtn.addEventListener("click", function () {
+
     if (noClicks < noMessages.length) {
-        document.getElementById("no").innerText = noMessages[noClicks]; // تغيير نص زر "No"
+        noBtn.innerText = noMessages[noClicks];
         noClicks++;
     }
-    
+
     if (noClicks >= noMessages.length) {
-        let yesBtn = document.getElementById("yes");
-        yesBtn.innerHTML = "Yes<br><span style='font-size: 14px;'>I knew you would choose yes from the beginning</span>";
-        yesBtn.style.position = "absolute";
-        yesBtn.style.top = "50%";
-        yesBtn.style.left = "50%";
-        yesBtn.style.transform = "translate(-50%, -50%) scale(2)";
+        yesBtn.innerHTML = "Yes<br><span style='font-size:14px;'>I knew you would choose yes from the beginning</span>";
+
+        yesBtn.style.position = "relative";
+        yesBtn.style.transform = "scale(1.3)";
+        yesBtn.style.zIndex = "10";
     }
+
 });
 
-document.getElementById("yes").addEventListener("click", function() {
-    document.getElementById("mainContainer").style.display = "none"; // إخفاء كل شيء
-    document.getElementById("loveContainer").style.display = "block"; // إظهار شاشة الحب
+yesBtn.addEventListener("click", function () {
+    mainContainer.style.display = "none";
+    loveContainer.style.display = "block";
 });
 
-document.getElementById("restart").addEventListener("click", function() {
-    location.reload(); // إعادة تحميل الصفحة
+restartBtn.addEventListener("click", function () {
+    location.reload();
 });
